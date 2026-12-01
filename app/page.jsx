@@ -1,2 +1,4 @@
 import Invitation from "./Invitation";
-export default function Page(){return <Invitation />;}
+export default function Page() {
+  return <Invitation />;
+}
