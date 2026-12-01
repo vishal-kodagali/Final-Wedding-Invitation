@@ -21,13 +21,30 @@ function compute(target: Date): CountdownValues {
 }
 
 /**
+ * Stable zeros used as the SSR/hydration-safe initial value.
+ * React renders this on both server and client, so hydration always matches.
+ * The real countdown is computed inside `useEffect` (client-only).
+ */
+const ZERO: CountdownValues = {
+  days: "00",
+  hours: "00",
+  mins: "00",
+  secs: "00",
+};
+
+/**
  * Returns a live countdown to `target`, ticking every second.
  * All values are zero-padded strings (e.g. "03").
+ *
+ * Initialises with stable zeros to avoid SSR/client hydration mismatches
+ * caused by `Date.now()` differing between server render and client hydration.
  */
 export function useCountdown(target: Date): CountdownValues {
-  const [values, setValues] = useState<CountdownValues>(() => compute(target));
+  const [values, setValues] = useState<CountdownValues>(ZERO);
 
   useEffect(() => {
+    // Compute immediately so the real values appear on first paint.
+    setValues(compute(target));
     const timer = setInterval(() => setValues(compute(target)), 1000);
     return () => clearInterval(timer);
   }, [target]);

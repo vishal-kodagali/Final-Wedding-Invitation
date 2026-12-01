@@ -15,7 +15,7 @@ interface MuteButtonProps {
 export function MuteButton({ isPlaying, onToggle }: MuteButtonProps) {
   return (
     <Button
-      className="mute"
+      className="mute mx-10 my-2"
       variant="ghost"
       size="none"
       aria-label={isPlaying ? "Pause music" : "Play music"}
