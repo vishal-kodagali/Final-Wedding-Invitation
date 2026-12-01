@@ -1,7 +1,10 @@
+import type { Viewport } from "next";
 import "./globals.css";
+
 const base =
   process.env.NEXT_PUBLIC_SITE_URL ||
   "https://final-wedding-invitation-three.vercel.app";
+
 export const metadata = {
   metadataBase: new URL(base),
   title: "Vishal & Sahana — Wedding Invitation",
@@ -15,8 +18,14 @@ export const metadata = {
   },
   twitter: { card: "summary_large_image", images: ["/og-image.jpg"] },
 };
-export const viewport = { themeColor: "#15191b" };
-export default function RootLayout({ children }) {
+
+export const viewport: Viewport = { themeColor: "#15191b" };
+
+export default function RootLayout({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
   return (
     <html lang="en">
       <body>{children}</body>

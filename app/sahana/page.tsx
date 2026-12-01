@@ -1,4 +1,5 @@
 import Invitation from "../Invitation";
+
 export const metadata = {
   title: "Sahana & Vishal — Wedding Invitation",
   openGraph: {
@@ -9,6 +10,7 @@ export const metadata = {
     images: [{ url: "/og-image.jpg", width: 1200, height: 630 }],
   },
 };
+
 export default function Page() {
   return <Invitation bride={true} />;
 }
